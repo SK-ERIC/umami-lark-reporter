@@ -1,0 +1,184 @@
+{
+    "msg_type": "interactive",
+    "card": {
+        "config": {
+            "wide_screen_mode": true,
+            "enable_forward": true
+        },
+        "header": {
+            "title": {
+                "tag": "plain_text",
+                "content": "🗓️ 网站数据月报 - {{website_name}}"
+            },
+            "template": "purple"
+        },
+        "elements": [
+            {
+                "tag": "div",
+                "text": {
+                    "tag": "lark_md",
+                    "content": "**统计周期**: {{date_range}} | **生成时间**: {{generated_at}} | 较上月对比"
+                }
+            },
+            {
+                "tag": "column_set",
+                "flex_mode": "trisect",
+                "columns": [
+                    {
+                        "tag": "column",
+                        "elements": [
+                            {
+                                "tag": "div",
+                                "text": {
+                                    "tag": "lark_md",
+                                    "content": "**👥 访客数(UV)**\n<font size=6>{{uv}}</font>\n<font color={{uv_color}}>{{uv_arrow}}{{uv_change}}%</font>"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "tag": "column",
+                        "elements": [
+                            {
+                                "tag": "div",
+                                "text": {
+                                    "tag": "lark_md",
+                                    "content": "**🚪 访问量(Visits)**\n<font size=6>{{visits}}</font>\n<font color={{visits_color}}>{{visits_arrow}}{{visits_change}}%</font>"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "tag": "column",
+                        "elements": [
+                            {
+                                "tag": "div",
+                                "text": {
+                                    "tag": "lark_md",
+                                    "content": "**👀 浏览量(PV)**\n<font size=6>{{pv}}</font>\n<font color={{pv_color}}>{{pv_arrow}}{{pv_change}}%</font>"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tag": "column_set",
+                "flex_mode": "bisect",
+                "columns": [
+                    {
+                        "tag": "column",
+                        "elements": [
+                            {
+                                "tag": "div",
+                                "text": {
+                                    "tag": "lark_md",
+                                    "content": "**📈 跳出率**\n<font size=6>{{bounce_rate}}%</font>\n<font color={{br_color}}>{{br_arrow}}{{bounce_rate_change}}%</font>"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "tag": "column",
+                        "elements": [
+                            {
+                                "tag": "div",
+                                "text": {
+                                    "tag": "lark_md",
+                                    "content": "**⏱️ 平均停留**\n<font size=6>{{avg_duration}}s</font>\n<font color={{dur_color}}>{{dur_arrow}}{{avg_duration_change}}%</font>"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tag": "hr"
+            },
+            {
+                "tag": "column_set",
+                "flex_mode": "bisect",
+                "columns": [
+                    {
+                        "tag": "column",
+                        "elements": [
+                            {
+                                "tag": "div",
+                                "text": {
+                                    "tag": "lark_md",
+                                    "content": "**📊 本月页面 (Top 5)**\n{{top_pages_md}}"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "tag": "column",
+                        "elements": [
+                            {
+                                "tag": "div",
+                                "text": {
+                                    "tag": "lark_md",
+                                    "content": "**🔗 引荐来源 (Top 5)**\n{{referrers_md}}"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tag": "hr"
+            },
+            {
+                "tag": "column_set",
+                "flex_mode": "trisect",
+                "columns": [
+                    {
+                        "tag": "column",
+                        "elements": [
+                            {
+                                "tag": "div",
+                                "text": {
+                                    "tag": "lark_md",
+                                    "content": "**🖥️ 浏览器**\n{{top_browsers_md}}"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "tag": "column",
+                        "elements": [
+                            {
+                                "tag": "div",
+                                "text": {
+                                    "tag": "lark_md",
+                                    "content": "**💻 操作系统**\n{{top_os_md}}"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "tag": "column",
+                        "elements": [
+                            {
+                                "tag": "div",
+                                "text": {
+                                    "tag": "lark_md",
+                                    "content": "**🌍 地域分布**\n{{top_countries_md}}"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tag": "note",
+                "elements": [
+                    {
+                        "tag": "plain_text",
+                        "content": "📅 本月报包含上月 1 日至末日的完整汇总数据。"
+                    }
+                ]
+            }
+        ]
+    }
+}

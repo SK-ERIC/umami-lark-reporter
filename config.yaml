@@ -1,0 +1,107 @@
+# Umami Reporter 配置文件
+# 使用YAML格式，支持环境变量注入
+
+# 系统配置
+system:
+  timezone: "Asia/Shanghai"
+  log_level: "INFO"
+
+# Umami API配置
+umami:
+  base_url: "${env:UMAMI_BASE_URL}"
+  api_key: "${env:UMAMI_API_KEY}"
+  timeout: 30
+  max_retries: 3
+
+# Redis配置（可选，用于缓存）
+redis:
+  url: "${env:REDIS_URL}"  # 可选: redis://localhost:6379
+  host: "localhost"
+  port: 6379
+  db: 0
+
+# 报告配置列表
+reports:
+  - name: "daily_report"
+    type: "daily"              # 日报
+    cron: "0 9 * * *"         # 每天9点执行
+    website_ids: ["14ee23f0-e6f2-4b32-a394-3ebddcd38d31"]  # 替换为实际的Website ID
+    metrics: ["pv", "uv", "bounce_rate", "avg_duration", "top_pages", "referrers"]
+    card_template: "daily_v1"
+    lark_webhook: "${env:LARK_DAILY_HOOK}"
+    enabled: true
+    
+  - name: "weekly_report"
+    type: "weekly"            # 周报
+    cron: "0 10 * * MON"     # 每周一10点执行
+    website_ids: ["14ee23f0-e6f2-4b32-a394-3ebddcd38d31"]
+    metrics: ["pv", "uv", "bounce_rate", "avg_duration", "top_pages", "referrers", "devices", "trends"]
+    card_template: "weekly_v1"
+    lark_webhook: "${env:LARK_WEEKLY_HOOK}"
+    enabled: true
+    time_range:
+      offset_days: 7          # 过去7天数据
+    comparison:
+      enabled: true           # 启用环比对比
+      periods: ["prev_week"] # 对比上上周
+    
+  - name: "monthly_report"
+    type: "monthly"           # 月报
+    cron: "0 9 1 * *"         # 每月1号9点执行
+    website_ids: ["14ee23f0-e6f2-4b32-a394-3ebddcd38d31"]
+    metrics: ["all"]          # 获取所有可用指标
+    card_template: "monthly_v1"
+    lark_webhook: "${env:LARK_MONTHLY_HOOK}"
+    enabled: false             # 暂时禁用
+    comparison:
+      enabled: true
+      periods: ["prev_month", "prev_year_same_month"]
+
+# 卡片模板配置
+templates:
+  daily_v1:
+    title: "📊 网站数据日报 - {{website_name}}"
+    header_color: "blue"
+    show_trends: true
+    show_comparison: true
+  
+  weekly_v1:
+    title: "📈 网站数据周报 - {{website_name}}"
+    header_color: "green"
+    show_trends: true
+    show_comparison: true
+  
+  monthly_v1:
+    title: "🗓️ 网站数据月报 - {{website_name}}"
+    header_color: "purple"
+    show_trends: true
+    show_comparison: true
+
+# webhook安全配置
+security:
+  webhook_timeout: 10
+  verify_signature: false  # 是否验证飞书webhook签名
+  allowed_ips: []  # 允许的IP列表（可选）
+
+# 高级配置
+advanced:
+  max_concurrent_reports: 3
+  enable_caching: true
+  cache_ttl_days: 7
+  batch_size: 100
+  request_timeout: 30
+  retry_delay: [1, 2, 4]  # 重试延迟（秒）
+
+# 监控和告警
+monitoring:
+  enable_health_check: true
+  health_check_interval: 60
+  prometheus_enabled: false
+  error_threshold: 5
+  alert_webhook: "${env:ALERT_WEBHOOK}"  # 告警推送地址
+
+# 时区配置
+timezone:
+  business: "Asia/Shanghai"
+  server: "UTC"
+  daylight_saving: true

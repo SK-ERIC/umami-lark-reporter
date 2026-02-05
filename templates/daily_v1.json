@@ -1,0 +1,97 @@
+{
+  "msg_type": "interactive",
+  "card": {
+    "config": {
+      "wide_screen_mode": true,
+      "enable_forward": true
+    },
+    "header": {
+      "title": {
+        "tag": "plain_text",
+        "content": "📊 网站数据日报 - {{website_name}}"
+      },
+      "template": "blue"
+    },
+    "elements": [
+      {
+        "tag": "div",
+        "text": {
+          "tag": "lark_md",
+          "content": "**统计周期**: {{date_range}} | **生成时间**: {{generated_at}}"
+        }
+      },
+      {
+        "tag": "column_set",
+        "flex_mode": "trisect",
+        "columns": [
+          {
+            "tag": "column",
+            "elements": [
+              {
+                "tag": "div",
+                "text": {
+                  "tag": "lark_md",
+                  "content": "**👥 访客数(UV)**\n<font size=6>{{uv}}</font>\n<font color={{uv_color}}>{{uv_arrow}}{{uv_change}}%</font>"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "column",
+            "elements": [
+              {
+                "tag": "div",
+                "text": {
+                  "tag": "lark_md",
+                  "content": "**🚪 访问量(Visits)**\n<font size=6>{{visits}}</font>\n<font color={{visits_color}}>{{visits_arrow}}{{visits_change}}%</font>"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "column",
+            "elements": [
+              {
+                "tag": "div",
+                "text": {
+                  "tag": "lark_md",
+                  "content": "**👀 浏览量(PV)**\n<font size=6>{{pv}}</font>\n<font color={{pv_color}}>{{pv_arrow}}{{pv_change}}%</font>"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "column_set",
+        "flex_mode": "bisect",
+        "columns": [
+          {
+            "tag": "column",
+            "elements": [
+              {
+                "tag": "div",
+                "text": {
+                  "tag": "lark_md",
+                  "content": "**📈 跳出率**\n<font size=6>{{bounce_rate}}%</font>\n<font color={{br_color}}>{{br_arrow}}{{bounce_rate_change}}%</font>"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "column",
+            "elements": [
+              {
+                "tag": "div",
+                "text": {
+                  "tag": "lark_md",
+                  "content": "**⏱️ 平均停留**\n<font size=6>{{avg_duration}}s</font>\n<font color={{dur_color}}>{{dur_arrow}}{{avg_duration_change}}%</font>"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

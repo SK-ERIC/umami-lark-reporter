@@ -1,0 +1,57 @@
+[project]
+name = "umami-lark-reporter"
+version = "0.1.0"
+description = "Umami Data Analytics Automation System for Lark"
+requires-python = ">=3.11.0"
+dependencies = [
+    "apscheduler>=3.10.0",
+    "httpx>=0.24.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "pyyaml>=6.0.0",
+    "redis>=4.5.0",
+    "structlog>=23.0.0",
+    "lark-oapi>=1.0.0",
+    "omegaconf>=2.3.0",
+    "tenacity>=8.2.0",
+    "uvloop>=0.19.0",
+    "pytz",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "ruff>=0.0.270",
+]
+
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "ruff>=0.0.270",
+]
+
+[tool.ruff]
+select = ["E", "F", "I", "N", "B", "A", "C4", "PT", "RUF"]
+ignore = []
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.isort]
+known-first-party = ["umami_reporter"]
+combine-as-imports = true
+
+[tool.black]
+line-length = 88
+target-version = "py311"
