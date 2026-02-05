@@ -16,8 +16,8 @@ graph TD
     B --> C{多网站循环}
     C -->|Website ID| D[UmamiClient]
     D -->|限频抓取 API| E[Umami Cloud/Server]
-    D -->|结果缓存| F[(Redis)]
     E -->|原始 JSON| D
+    D -->|结果缓存| F[(内存缓存)]
     D -->|标准指标| G[Renderer / CardBuilder]
     G -->|同比/环比分析| G
     G -->|模板填充| H[LarkPusher]
@@ -36,7 +36,7 @@ graph TD
 
 ## ✨ 核心特性
 
-- **🚀 零配置快速启动**: 支持 Docker Compose 一键部署，内置 Redis 自动集群。
+- **🚀 零配置快速启动**: 支持 Docker Compose 一键部署，极简轻量。
 - **🎨 极佳视觉体验**: 针对飞书卡片深度定制，采用三栏式排版，核心指标一目了然。
 - **🌡️ 同环比分析**: 自动展示当前周期对比历史周期的涨跌趋势，辅助决策。
 - **🌍 完整维度支持**:

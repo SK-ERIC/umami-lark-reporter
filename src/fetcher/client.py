@@ -25,13 +25,14 @@ class UmamiClient:
     封装Umami REST API，提供一致的异步接口。
     """
     
-    def __init__(self, config: UmamiConfig, redis_client=None):
+    def __init__(self, config: UmamiConfig):
         self.config = config
-        self.redis = redis_client
         self._session: Optional[httpx.AsyncClient] = None
         # 频率限制: 50次/15秒 -> 约 3.3次/秒
         # 使用单信号量 + 0.4秒延迟，确保速率控制在 2.5次/秒 左右，留有余地
         self._semaphore = asyncio.Semaphore(1) 
+        # 本地内存缓存: {(method, endpoint, params_hash): (timestamp, data)}
+        self._cache: Dict[tuple, Any] = {}
         
     async def __aenter__(self):
         """异步上下文管理器入口"""
@@ -68,18 +69,19 @@ class UmamiClient:
         url = endpoint.lstrip("/")
         
         async with self._semaphore:
+            # 尝试从内存缓存读取
             cache_key = None
-            if method.upper() == "GET" and self.redis:
-                import json
+            if method.upper() == "GET":
                 params = kwargs.get("params", {})
-                cache_key = f"umami:{endpoint}:{hash(frozenset(params.items()))}"
-                try:
-                    cached = await self.redis.get(cache_key)
-                    if cached:
-                        logger.debug("缓存命中", endpoint=endpoint)
-                        return json.loads(cached)
-                except Exception as e:
-                    logger.warning("读取缓存失败", error=str(e))
+                # 对 params 进行序列化生成 key
+                params_str = str(sorted(params.items())) if params else ""
+                cache_key = (method.upper(), endpoint, params_str)
+                
+                if cache_key in self._cache:
+                    timestamp, result = self._cache[cache_key]
+                    if time.time() - timestamp < self.config.cache_ttl:
+                        logger.debug("内存缓存命中", endpoint=endpoint)
+                        return result
             
             try:
                 # 强制延迟以平滑请求速率 (避免突发流量超限)
@@ -96,17 +98,9 @@ class UmamiClient:
                 response.raise_for_status()
                 result = response.json()
                 
-                # 缓存GET请求结果
-                if cache_key and self.redis and method.upper() == "GET":
-                    import json
-                    try:
-                        await self.redis.setex(
-                            cache_key, 
-                            self.config.cache_ttl, 
-                            json.dumps(result)
-                        )
-                    except Exception as e:
-                        logger.warning("写入缓存失败", error=str(e))
+                # 写入内存缓存
+                if cache_key:
+                    self._cache[cache_key] = (time.time(), result)
                     
                 return result
                 

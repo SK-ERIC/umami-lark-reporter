@@ -70,10 +70,21 @@ class ReportConfig(BaseModel):
             raise ValueError(f"Invalid report type. Must be one of: {valid_types}")
         return v
 
-    @field_validator("website_ids")
+    @field_validator("website_ids", mode="before")
     @classmethod
-    def validate_website_ids(cls, v: List[str]) -> List[str]:
-        """验证网站ID非空"""
+    def validate_website_ids(cls, v: Any) -> List[str]:
+        """验证网站ID非空，支持逗号分隔的字符串"""
+        if isinstance(v, str):
+            # 支持环境变量注入后的字符串解析
+            if v.startswith("[") and v.endswith("]"):
+                import json
+                try:
+                    v = json.loads(v.replace("'", '"'))
+                except:
+                    v = [i.strip() for i in v[1:-1].split(",") if i.strip()]
+            else:
+                v = [i.strip() for i in v.split(",") if i.strip()]
+        
         if not v:
             raise ValueError("website_ids cannot be empty")
         return v
@@ -92,22 +103,6 @@ class ReportConfig(BaseModel):
         return v
 
 
-class RedisConfig(BaseModel):
-    """Redis配置"""
-    url: Optional[str] = Field(default=None, description="Redis连接URL")
-    host: str = Field(default="localhost", description="Redis主机")
-    port: int = Field(default=6379, description="Redis端口")
-    db: int = Field(default=0, description="Redis数据库")
-    password: Optional[str] = Field(default=None, description="Redis密码")
-
-    def get_url(self) -> str:
-        """获取Redis连接URL"""
-        if self.url:
-            return self.url
-        base = f"redis://{self.host}:{self.port}/{self.db}"
-        if self.password:
-            return f"redis://:{self.password}@{self.host}:{self.port}/{self.db}"
-        return base
 
 
 class MonitoringConfig(BaseModel):
@@ -157,8 +152,6 @@ class Settings(BaseSettings):
     # 报告配置列表
     reports: List[ReportConfig]
     
-    # Redis配置（可选）
-    redis: Optional[RedisConfig] = Field(default=None)
     
     # 监控配置
     monitoring: MonitoringConfig = Field(default_factory=MonitoringConfig)
@@ -204,7 +197,6 @@ __all__ = [
     "SystemConfig", 
     "UmamiConfig", 
     "ReportConfig", 
-    "RedisConfig",
     "MonitoringConfig",
     "SecurityConfig",
     "AdvancedConfig"
